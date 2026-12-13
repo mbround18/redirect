@@ -34,13 +34,14 @@ RUN cargo build --profile release
 # ----------------- #
 # ---- Runtime ---- #
 # ----------------- #
-FROM debian:trixie AS runtime
+# Distroless (glibc + libgcc, no shell or package manager) keeps the CVE
+# surface small; must match the Debian release of the rust builder image.
+FROM gcr.io/distroless/cc-debian13:nonroot AS runtime
 WORKDIR /app
 
-COPY --from=builder /app/target/release/redirect /usr/local/bin/
+COPY --from=builder /app/target/release/redirect /usr/local/bin/redirect
 
-RUN useradd -m appuser && chown appuser /usr/local/bin/redirect
-USER appuser
+USER nonroot
 
 EXPOSE 8080
 
