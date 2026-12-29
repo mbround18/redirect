@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: mbround18/paws/actions/paws-up@d23440cfa0785af79833074559778526323529a5 # main
+      - uses: mbround18/paws/actions/paws-up@5d562e86180a411a339a9d1232ab592aa3eb1542 # main
 
       - name: Resolve release version
         id: resolve
@@ -45,7 +45,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: mbround18/paws/actions/paws-up@d23440cfa0785af79833074559778526323529a5 # main
+      - uses: mbround18/paws/actions/paws-up@5d562e86180a411a339a9d1232ab592aa3eb1542 # main
 
       - name: paws docker
         env:
@@ -70,7 +70,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: mbround18/paws/actions/paws-up@d23440cfa0785af79833074559778526323529a5 # main
+      - uses: mbround18/paws/actions/paws-up@5d562e86180a411a339a9d1232ab592aa3eb1542 # main
 
       - name: Compute and push next tag
         env:
